@@ -9,3 +9,6 @@ And get images from [http://localhost:8080/cat](http://localhost:8080/cat), [htt
 
 ### Add CORS header, for get data from another host
 `shell2http -cgi /data "echo "Access-Control-Allow-Origin: *\n"; echo 'some data for another host'"`
+
+### Simple static-dir handler
+`shell2http -cgi /static/ 'file=$(echo $PATH_INFO | sed "s/^\///" | sed "s/\.\.//g"); if [ -d $file ]; then ls -l $file; else cat $file; fi'`
