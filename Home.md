@@ -12,3 +12,6 @@ And get images from [http://localhost:8080/cat](http://localhost:8080/cat), [htt
 
 ### Simple static-dir handler
 `shell2http -cgi /static/ 'file=$(echo $PATH_INFO | sed "s/^\///" | sed "s/\.\.//g"); if [ -d $file ]; then ls -l $file; else cat $file; fi'`
+
+### Wallpaper generator
+`shell2http /wp 'convert -size 2560x1600 plasma:fractal -blur 20x20 -swirl 270 jpg:-'`
