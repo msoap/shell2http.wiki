@@ -15,3 +15,9 @@ And get images from [http://localhost:8080/cat](http://localhost:8080/cat), [htt
 
 ### Wallpaper generator (with imagemagick)
 `shell2http -one-thread /wp 'convert -size 2560x1600 plasma:fractal -blur 20x20 -swirl 270 jpg:-'`
+
+### Markdown viewer
+
+Need blackfriday-tool utility: `go get -u github.com/russross/blackfriday-tool`
+
+`shell2http -cgi /index 'echo "<html><pre>"; ls -l | awk \'$9 ~ /.txt$/ {sub("^.+$", "<a href=/page/" $9 ">" $9 "</a>", $9); print}\'' /page/ 'echo "<html>"; blackfriday-tool ${PATH_INFO/\/page\//}'`
