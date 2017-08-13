@@ -1,5 +1,3 @@
-# Examples usages for shell2http
-
 ### Clone *.jpg.to service
 Get first image from image search
 
