@@ -5,7 +5,7 @@ PHP page (`page.php`):
 
 <p><?
     parse_str($_SERVER['QUERY_STRING'], $_GET);
-    echo "Hello from php: " . $_GET["var"];
+    echo "Hello from php: " . htmlspecialchars($_GET["var"]);
 ?></p>
 ```
 
