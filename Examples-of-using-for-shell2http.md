@@ -19,3 +19,7 @@ And get images from [http://localhost:8080/cat](http://localhost:8080/cat), [htt
 Need blackfriday-tool utility: `go get -u github.com/russross/blackfriday-tool`
 
 `shell2http -cgi /index 'echo "<html><pre>"; ls -l | awk \'$9 ~ /.md$/ {sub("^.+$", "<a href=/page/" $9 ">" $9 "</a>", $9); print}\'' /page/ 'echo "<html>"; blackfriday-tool ${PATH_INFO/\/page\//}'`
+
+### Custom HTTP-codes in response
+
+`shell2http -show-errors -cgi /health './error.sh > /dev/null || echo "Status: 503\n\nError\n"' /ok './ok.sh || echo "Status: 503\n\nError\n"'`
